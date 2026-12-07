@@ -1,0 +1,15 @@
+# Saída da compilação (recriada pelo idf.py build)
+build/
+
+# Configuração local: contém senha do Wi-Fi e token do ThingsBoard.
+# Use sdkconfig.defaults + idf.py menuconfig.
+sdkconfig
+sdkconfig.old
+sdkconfig.bak
+
+# Componentes baixados automaticamente pelo gerenciador
+managed_components/
+
+# Logs e arquivos do editor
+*.log
+.vscode/

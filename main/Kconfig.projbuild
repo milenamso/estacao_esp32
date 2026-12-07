@@ -1,0 +1,38 @@
+menu "Estacao ambiental"
+
+    config MODO_TESTE
+        bool "Modo teste (so Monitor Serial, sem Wi-Fi/ThingsBoard)"
+        default y
+        help
+            Ligado: le os sensores, mostra no Monitor Serial e acende os LEDs.
+            Desligado: tambem conecta no Wi-Fi e envia os dados ao ThingsBoard.
+
+    config WIFI_SSID
+        string "Nome da rede Wi-Fi (SSID)"
+        default "minha_rede"
+        depends on !MODO_TESTE
+
+    config WIFI_SENHA
+        string "Senha do Wi-Fi"
+        default ""
+        depends on !MODO_TESTE
+
+    config TB_URI
+        string "Endereco MQTT do ThingsBoard"
+        default "mqtt://mqtt.thingsboard.cloud:1883"
+        depends on !MODO_TESTE
+        help
+            Troque pelo endereco do servidor ThingsBoard usado pela disciplina,
+            se houver um. Formato: mqtt://<host>:1883
+
+    config TB_TOKEN
+        string "Access token do dispositivo no ThingsBoard"
+        default ""
+        depends on !MODO_TESTE
+
+    config INTERVALO_ENVIO_S
+        int "Intervalo entre leituras/envios (segundos)"
+        range 3 600
+        default 5
+
+endmenu

@@ -1,0 +1,8 @@
+dependencies:
+  idf: ">=5.3"
+  # No ESP-IDF 6.x o MQTT saiu do ESP-IDF e virou componente gerenciado.
+  # No 5.x ele já vem embutido, então a dependência só é usada a partir do 6.0.
+  espressif/mqtt:
+    version: "*"
+    rules:
+      - if: "idf_version >=6.0"
