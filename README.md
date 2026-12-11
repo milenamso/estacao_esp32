@@ -82,8 +82,6 @@ Em Brasília a pressão fica perto de 880–890 hPa por causa da altitude. Isso 
 
 ## Dashboard no ThingsBoard
 
-![Dashboard da estação no ThingsBoard](docs/dashboard.jpg)
-
 O dashboard mostra, no topo, o estado atual: o quadro de conforto (verde, laranja ou vermelho, igual aos LEDs) e os valores mais recentes de cada sensor. Embaixo ficam os históricos de temperatura e umidade (dois eixos), pressão, ruído e conforto.
 
 A configuração completa está em [`dashboard/estacao_esp32_dashboard.json`](dashboard/estacao_esp32_dashboard.json). Para usar na sua conta do ThingsBoard:
