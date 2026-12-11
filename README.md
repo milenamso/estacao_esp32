@@ -21,6 +21,7 @@ Firmware do Trabalho 2 de FSE: reprodução parcial da Estação Netatmo.
 | `main/wifi.c` | Conexão Wi-Fi |
 | `main/mqtt_tb.c` | Envio da telemetria ao ThingsBoard por MQTT |
 | `main/Kconfig.projbuild` | Opções do `menuconfig` (modo teste, Wi-Fi, ThingsBoard) |
+| `dashboard/estacao_esp32_dashboard.json` | Dashboard do ThingsBoard, pronto para importar |
 
 Duas tarefas do FreeRTOS rodam em paralelo: uma lê o DHT22 e o BMP280 a cada 3 s, e outra lê o microfone continuamente. O laço principal junta as leituras a cada 5 s, acende o LED certo, mostra tudo no Monitor Serial e, fora do modo teste, envia ao ThingsBoard.
 
@@ -66,7 +67,8 @@ Em Brasília a pressão fica perto de 880–890 hPa por causa da altitude. Isso 
 | `DHT22 sem resposta` | Fio do DATA no D27, resistor de 10 kΩ entre DATA e +, pinos 1 (VCC) e 4 (GND) |
 | `BMP280 nao encontrado` | SDA no D21 e SCL no D22 (não inverta), VCC e CSB no +, SDO no − |
 | Ruído sempre 0 | A0 no D34; gire o parafuso azul do KY-038 e bata palmas perto dele |
-| Um LED não acende | LED invertido (perna longa vai no resistor) |
+| Um LED não acende | LED invertido (perna longa vai no resistor) ou LED queimado: troque de lugar com outro LED para descobrir |
+| LEDs acendem muito fraco | Resistor alto demais: use 220 Ω (vermelho-vermelho-marrom), não 220 kΩ (vermelho-vermelho-amarelo) |
 
 ## Ligar o Wi-Fi e o ThingsBoard
 
@@ -77,6 +79,18 @@ Em Brasília a pressão fica perto de 880–890 hPa por causa da altitude. Isso 
    - confira o **endereço MQTT** (troque pelo servidor da disciplina, se houver);
    - cole o **access token**.
 3. Grave de novo. As chaves `temperatura`, `umidade`, `pressao`, `ruido` e `conforto` aparecem em *Latest telemetry* no ThingsBoard, prontas para montar o dashboard.
+
+## Dashboard no ThingsBoard
+
+![Dashboard da estação no ThingsBoard](docs/dashboard.jpg)
+
+O dashboard mostra, no topo, o estado atual: o quadro de conforto (verde, laranja ou vermelho, igual aos LEDs) e os valores mais recentes de cada sensor. Embaixo ficam os históricos de temperatura e umidade (dois eixos), pressão, ruído e conforto.
+
+A configuração completa está em [`dashboard/estacao_esp32_dashboard.json`](dashboard/estacao_esp32_dashboard.json). Para usar na sua conta do ThingsBoard:
+
+1. Vá em **Dashboards → + → Import dashboard** e escolha o arquivo JSON.
+2. Abra o dashboard, entre no modo de edição e, em **Entity aliases**, aponte o alias **Device** para o seu dispositivo.
+3. Salve. Os gráficos começam a encher assim que a placa enviar dados.
 
 ## Ajustes
 
